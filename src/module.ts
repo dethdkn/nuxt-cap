@@ -6,6 +6,8 @@ declare module 'nuxt/schema' {
     cap?: {
       apiEndpoint?: string
       isolate?: boolean
+      customWasmUrl?: string
+      customHashwxUrl?: string
     }
   }
 }
@@ -14,12 +16,20 @@ interface ModuleOptions {
   enabled?: boolean
   apiEndpoint?: string
   isolate?: boolean
+  customWasmUrl?: string
+  customHashwxUrl?: string
 }
 
 const module: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
   meta: { name: 'cap', configKey: 'cap', compatibility: { nuxt: '>=3.0.0' } },
-  defaults: { enabled: true, apiEndpoint: '', isolate: true },
-  setup({ enabled, apiEndpoint, isolate }, nuxt) {
+  defaults: {
+    enabled: true,
+    apiEndpoint: '',
+    isolate: true,
+    customWasmUrl: '',
+    customHashwxUrl: '',
+  },
+  setup({ enabled, apiEndpoint, isolate, customWasmUrl, customHashwxUrl }, nuxt) {
     if (!enabled) {
       return
     }
@@ -31,6 +41,8 @@ const module: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
     runtimeConfig.public.cap ??= {}
     runtimeConfig.public.cap.apiEndpoint ??= apiEndpoint ?? ''
     runtimeConfig.public.cap.isolate ??= isolate ?? true
+    runtimeConfig.public.cap.customWasmUrl ??= customWasmUrl ?? ''
+    runtimeConfig.public.cap.customHashwxUrl ??= customHashwxUrl ?? ''
 
     addPlugin({ src: resolver.resolve('./runtime/plugins/cap'), mode: 'client' })
 

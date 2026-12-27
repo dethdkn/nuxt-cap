@@ -39,3 +39,18 @@ export default defineNuxtConfig({
 ```
 
 Or use the environment variable `NUXT_PUBLIC_CAP_ISOLATE=false`.
+
+### 📦 Custom WebAssembly URLs
+
+The widget downloads its two WebAssembly solvers from jsDelivr. To load them from somewhere else, such as your own Cap server, set their URLs:
+
+```ts
+export default defineNuxtConfig({
+  cap: {
+    customWasmUrl: 'https://cap.example.com/assets/cap_wasm_bg.wasm',
+    customHashwxUrl: 'https://cap.example.com/assets/hashwx.wasm',
+  },
+})
+```
+
+Or use the environment variables `NUXT_PUBLIC_CAP_CUSTOM_WASM_URL` and `NUXT_PUBLIC_CAP_CUSTOM_HASHWX_URL`.
