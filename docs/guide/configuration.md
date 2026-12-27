@@ -23,3 +23,19 @@ NUXT_PUBLIC_CAP_API_ENDPOINT="https://cap.example.com/<KEY>/"
 ```
 
 Because this uses **Nuxt runtimeConfig**, it supports runtime environment variables — meaning you can change the endpoint **after build time** without rebuilding your application.
+
+### 🛡️ Instrumentation and Content Security Policy
+
+When **Instrumentation** is enabled for your key, Cap runs a script in a hidden iframe that inherits your page's CSP. If your `script-src` uses a nonce (e.g. with [nuxt-security](https://nuxt-security.vercel.app/)), **nuxt-cap** detects it and passes it to the widget. No changes to your CSP are needed.
+
+That iframe is isolated by default, so the script can't access your page, cookies or storage. An isolated iframe can't record interactions either, so keys that block automated interactions, AI agents or on behavior score reject the solve with `instr_isolated`. If you need those protections and trust your Cap server, disable the isolation:
+
+```ts
+export default defineNuxtConfig({
+  cap: {
+    isolate: false, // default: true
+  },
+})
+```
+
+Or use the environment variable `NUXT_PUBLIC_CAP_ISOLATE=false`.

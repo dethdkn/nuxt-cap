@@ -5,6 +5,7 @@ declare module 'nuxt/schema' {
   interface PublicRuntimeConfig {
     cap?: {
       apiEndpoint?: string
+      isolate?: boolean
     }
   }
 }
@@ -12,12 +13,13 @@ declare module 'nuxt/schema' {
 interface ModuleOptions {
   enabled?: boolean
   apiEndpoint?: string
+  isolate?: boolean
 }
 
 const module: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
   meta: { name: 'cap', configKey: 'cap', compatibility: { nuxt: '>=3.0.0' } },
-  defaults: { enabled: true, apiEndpoint: '' },
-  setup({ enabled, apiEndpoint }, nuxt) {
+  defaults: { enabled: true, apiEndpoint: '', isolate: true },
+  setup({ enabled, apiEndpoint, isolate }, nuxt) {
     if (!enabled) {
       return
     }
@@ -28,6 +30,7 @@ const module: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
 
     runtimeConfig.public.cap ??= {}
     runtimeConfig.public.cap.apiEndpoint ??= apiEndpoint ?? ''
+    runtimeConfig.public.cap.isolate ??= isolate ?? true
 
     addPlugin({ src: resolver.resolve('./runtime/plugins/cap'), mode: 'client' })
 
