@@ -12,7 +12,7 @@
   } from '@/src/runtime/types/Cap'
 
   const props = defineProps({
-    workerCount: { type: Number, required: false },
+    workerCount: { type: Number, required: false, default: undefined },
     i18n: {
       type: Object as PropType<{
         verifyingLabel?: string
@@ -26,6 +26,7 @@
         errorAriaLabel?: string
       }>,
       required: false,
+      default: undefined,
     },
   })
 

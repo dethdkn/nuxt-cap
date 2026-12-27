@@ -1,4 +1,8 @@
-import type {
+import type { Cap } from '@cap.js/widget'
+
+export type CapClass = typeof Cap
+
+export type {
   CapConfig,
   CapErrorEvent,
   Cap as CapInstance,
@@ -7,16 +11,3 @@ import type {
   CapSolveEvent,
   CapWidget,
 } from '@cap.js/widget'
-
-type CapClass = typeof CapInstance
-
-export type {
-  CapConfig,
-  CapInstance,
-  CapClass,
-  CapWidget,
-  CapErrorEvent,
-  CapProgressEvent,
-  CapResetEvent,
-  CapSolveEvent,
-}
